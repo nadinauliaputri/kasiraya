@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
-import { useAuth } from '../context/AuthContext.jsx';
 
 function cleanText(val) {
   if (val === null || val === undefined) return '';
@@ -38,8 +37,6 @@ function getInitials(name) {
 
 export default function DashboardHeader({
   currentPageLabel = 'Dashboard',
-  darkMode = false,
-  toggleDark = () => { },
   profile = null,
 }) {
   const navigate = useNavigate();
@@ -184,51 +181,41 @@ export default function DashboardHeader({
   const displayRole = headerProfile.roleLabel || 'Pengguna';
 
   return (
-    <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 bg-white px-5 py-3 dark:border-slate-800 dark:bg-slate-900">
+    <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 bg-white px-5 py-3">
       {/* Kiri: Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs">
         <button
           type="button"
           onClick={() => navigate('/dashboard')}
-          className="font-medium text-slate-400 hover:text-teal-600 dark:text-slate-500 dark:hover:text-teal-400 transition cursor-pointer"
+          className="font-medium text-slate-400 hover:text-teal-600 transition cursor-pointer"
         >
           Kasiraya
         </button>
-        <span className="text-slate-300 dark:text-slate-600">›</span>
-        <span className="text-sm font-bold text-slate-800 dark:text-white">
+        <span className="text-slate-300">›</span>
+        <span className="text-sm font-bold text-slate-800">
           {currentPageLabel}
         </span>
       </nav>
 
-      {/* Kanan: Sapaan, Toggle Tema, & Profil */}
+      {/* Kanan: Sapaan & Profil */}
       <div className="flex items-center gap-4">
         <div className="hidden md:block text-right leading-tight">
-          <p className="text-xs font-bold text-slate-800 dark:text-white">
+          <p className="text-xs font-bold text-slate-800">
             {greeting}, {displayAdmin}!
           </p>
-          <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+          <p className="text-[11px] text-slate-400 mt-0.5">
             {displayStore ? `${displayStore} • ` : ''}
             {dateLabel}
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={toggleDark}
-          aria-label={darkMode ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
-          title={darkMode ? 'Mode terang' : 'Mode gelap'}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-sm text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer shrink-0"
-        >
-          <span aria-hidden="true">{darkMode ? '☀' : '☾'}</span>
-        </button>
-
         <div className="relative" ref={menuRef}>
           <button
             type="button"
             onClick={() => setDropdownOpen((prev) => !prev)}
-            className="flex items-center gap-2.5 rounded-xl py-1 pl-1 pr-2 text-left hover:bg-slate-50 dark:hover:bg-slate-800/70 transition cursor-pointer"
+            className="flex items-center gap-2.5 rounded-xl py-1 pl-1 pr-2 text-left hover:bg-slate-50 transition cursor-pointer"
           >
-            <div className="h-9 w-9 rounded-full border border-slate-200 bg-teal-50 dark:border-slate-700 dark:bg-slate-800 overflow-hidden flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-full border border-slate-200 bg-teal-50 overflow-hidden flex items-center justify-center shrink-0">
               {displayAvatar ? (
                 <img
                   src={displayAvatar}
@@ -236,17 +223,17 @@ export default function DashboardHeader({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <span className="text-xs font-extrabold text-teal-700 dark:text-teal-300">
+                <span className="text-xs font-extrabold text-teal-700">
                   {getInitials(displayAdmin)}
                 </span>
               )}
             </div>
 
             <div className="hidden sm:block leading-tight">
-              <p className="text-xs font-bold text-slate-800 dark:text-white">
+              <p className="text-xs font-bold text-slate-800">
                 {displayAdmin}
               </p>
-              <p className="text-[11px] text-slate-400 dark:text-slate-500">
+              <p className="text-[11px] text-slate-400">
                 {displayRole}
               </p>
             </div>
@@ -264,21 +251,21 @@ export default function DashboardHeader({
           </button>
 
           {dropdownOpen && (
-            <div className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg dark:border-slate-800 dark:bg-slate-900 z-40 text-xs">
+            <div className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg z-40 text-xs">
               <button
                 type="button"
                 onClick={() => {
                   setDropdownOpen(false);
                   navigate('/pengguna');
                 }}
-                className="w-full px-3.5 py-2 text-left font-medium text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                className="w-full px-3.5 py-2 text-left font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
               >
                 Kelola Profil & Gerai
               </button>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full px-3.5 py-2 text-left font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50 cursor-pointer"
+                className="w-full px-3.5 py-2 text-left font-semibold text-rose-600 hover:bg-rose-50 cursor-pointer"
               >
                 Keluar Akun
               </button>

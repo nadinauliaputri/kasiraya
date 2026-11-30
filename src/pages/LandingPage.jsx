@@ -70,15 +70,15 @@ const FEATURED_FEATURES = [
 
 const CHART_BARS = [38, 62, 46, 78, 58, 92, 68];
 
-export default function LandingPage({ darkMode = false, toggleDark = () => { } }) {
+export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen bg-white text-slate-900">
       {/* 1. Navbar Atas */}
-      <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+      <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
           <Link to="/" onClick={closeMobileMenu} className="flex shrink-0 items-center">
             <img
@@ -88,28 +88,19 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
             />
           </Link>
 
-          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
-            <a href="#fitur" className="transition hover:text-teal-600 dark:hover:text-teal-400">
+          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+            <a href="#fitur" className="transition hover:text-teal-600">
               Fitur
             </a>
-            <a href="#solusi" className="transition hover:text-teal-600 dark:hover:text-teal-400">
+            <a href="#solusi" className="transition hover:text-teal-600">
               Solusi
             </a>
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-            <button
-              type="button"
-              onClick={toggleDark}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 sm:px-3"
-            >
-              <span>{darkMode ? '☀' : '☾'}</span>
-              <span className="hidden sm:inline">{darkMode ? 'Mode terang' : 'Mode gelap'}</span>
-            </button>
-
             <Link
               to="/login"
-              className="text-xs font-medium text-slate-700 transition hover:text-teal-600 dark:text-slate-300 dark:hover:text-teal-400 sm:text-sm"
+              className="text-xs font-medium text-slate-700 transition hover:text-teal-600 sm:text-sm"
             >
               Masuk
             </Link>
@@ -127,7 +118,7 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 md:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 md:hidden"
             >
               {mobileMenuOpen ? (
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
@@ -144,12 +135,12 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
 
         {/* Panel Navigasi Mobile */}
         {mobileMenuOpen && (
-          <div className="border-t border-slate-100 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950 md:hidden">
-            <nav className="flex flex-col gap-1 text-sm font-semibold text-slate-700 dark:text-slate-200">
+          <div className="border-t border-slate-100 bg-white px-4 py-3 md:hidden">
+            <nav className="flex flex-col gap-1 text-sm font-semibold text-slate-700">
               <a
                 href="#fitur"
                 onClick={closeMobileMenu}
-                className="flex items-center justify-between rounded-lg px-3 py-2.5 transition hover:bg-teal-50 hover:text-teal-700 dark:hover:bg-teal-950/60 dark:hover:text-teal-300"
+                className="flex items-center justify-between rounded-lg px-3 py-2.5 transition hover:bg-teal-50 hover:text-teal-700"
               >
                 <span>Fitur</span>
                 <span aria-hidden="true" className="text-xs text-slate-400">→</span>
@@ -157,7 +148,7 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
               <a
                 href="#solusi"
                 onClick={closeMobileMenu}
-                className="flex items-center justify-between rounded-lg px-3 py-2.5 transition hover:bg-teal-50 hover:text-teal-700 dark:hover:bg-teal-950/60 dark:hover:text-teal-300"
+                className="flex items-center justify-between rounded-lg px-3 py-2.5 transition hover:bg-teal-50 hover:text-teal-700"
               >
                 <span>Solusi</span>
                 <span aria-hidden="true" className="text-xs text-slate-400">→</span>
@@ -173,19 +164,19 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
           <div className="grid items-center gap-12 lg:grid-cols-12">
             {/* Hero Kiri */}
             <div className="space-y-6 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3.5 py-1.5 text-xs font-semibold text-teal-700 dark:bg-teal-950/70 dark:text-teal-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+              <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3.5 py-1.5 text-xs font-semibold text-teal-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-teal-600" />
                 <span>POS serbaguna untuk usaha Indonesia</span>
               </div>
 
-              <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+              <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
                 Satu kasir untuk{' '}
-                <span className="text-teal-600 dark:text-teal-400">
+                <span className="text-teal-600">
                   segala jenis usaha.
                 </span>
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+              <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 Kelola penjualan, stok, pelanggan, hingga pembelian dalam satu aplikasi yang mudah dipahami dan siap berkembang bersama bisnis Anda.
               </p>
 
@@ -200,23 +191,23 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
 
                 <a
                   href="#fitur"
-                  className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                  className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-300 hover:bg-slate-50"
                 >
                   Lihat Semua Fitur
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-slate-600 dark:text-slate-400 sm:text-sm">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-slate-600 sm:text-sm">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-teal-600 dark:text-teal-400">✓</span>
+                  <span className="text-teal-600">✓</span>
                   <span>Siap pakai kapan saja</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-teal-600 dark:text-teal-400">✓</span>
+                  <span className="text-teal-600">✓</span>
                   <span>Setup hitungan menit</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-teal-600 dark:text-teal-400">✓</span>
+                  <span className="text-teal-600">✓</span>
                   <span>Data aman per akun</span>
                 </div>
               </div>
@@ -225,83 +216,83 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
             {/* Hero Kanan: Mockup Dashboard + Floating Cards */}
             <div className="relative lg:col-span-6">
               {/* Floating Card Kiri Atas */}
-              <div className="relative z-20 mb-3 inline-flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3 shadow-lg dark:border-slate-800 dark:bg-slate-900 sm:absolute sm:-left-4 sm:-top-5 sm:mb-0">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-600 dark:bg-teal-950 dark:text-teal-400">
+              <div className="relative z-20 mb-3 inline-flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3 shadow-lg sm:absolute sm:-left-4 sm:-top-5 sm:mb-0">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                   </svg>
                 </div>
                 <div>
-                  <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <div className="text-[11px] font-medium text-slate-500">
                     Penjualan hari ini
                   </div>
-                  <div className="text-sm font-bold text-slate-900 dark:text-white">
+                  <div className="text-sm font-bold text-slate-900">
                     Rp 8.420.000
                   </div>
                 </div>
               </div>
 
               {/* Window Mockup Utama */}
-              <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xl">
                 <div className="flex min-h-[340px]">
                   {/* Mini Sidebar Mockup */}
-                  <div className="flex w-14 flex-col items-center gap-3 border-r border-slate-100 bg-slate-50/80 py-4 dark:border-slate-800 dark:bg-slate-950/60">
+                  <div className="flex w-14 flex-col items-center gap-3 border-r border-slate-100 bg-slate-50/80 py-4">
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-xs font-bold text-white">
                       K
                     </div>
                     <div className="h-6 w-6 rounded-md bg-teal-600/90" />
-                    <div className="h-6 w-6 rounded-md bg-slate-200 dark:bg-slate-800" />
-                    <div className="h-6 w-6 rounded-md bg-slate-200 dark:bg-slate-800" />
-                    <div className="h-6 w-6 rounded-md bg-slate-200 dark:bg-slate-800" />
-                    <div className="h-6 w-6 rounded-md bg-slate-200 dark:bg-slate-800" />
+                    <div className="h-6 w-6 rounded-md bg-slate-200" />
+                    <div className="h-6 w-6 rounded-md bg-slate-200" />
+                    <div className="h-6 w-6 rounded-md bg-slate-200" />
+                    <div className="h-6 w-6 rounded-md bg-slate-200" />
                   </div>
 
                   {/* Area Konten Mockup */}
                   <div className="flex-1 space-y-4 p-4 sm:p-5">
                     {/* Bar atas mockup */}
                     <div className="flex items-center justify-between">
-                      <div className="h-2.5 w-28 rounded-full bg-slate-200 dark:bg-slate-800" />
-                      <div className="h-6 w-6 rounded-full bg-teal-100 dark:bg-teal-950" />
+                      <div className="h-2.5 w-28 rounded-full bg-slate-200" />
+                      <div className="h-6 w-6 rounded-full bg-teal-100" />
                     </div>
 
-                    <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    <div className="text-xs font-semibold text-slate-700">
                       Ringkasan hari ini
                     </div>
 
                     {/* 3 Kartu Metrik */}
                     <div className="grid grid-cols-3 gap-2.5">
-                      <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/50">
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                      <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-2.5">
+                        <div className="text-[10px] text-slate-500">
                           Pendapatan
                         </div>
-                        <div className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white sm:text-sm">
+                        <div className="mt-0.5 text-xs font-bold text-slate-900 sm:text-sm">
                           Rp 8,4 jt
                         </div>
-                        <div className="mt-0.5 text-[10px] font-medium text-teal-600 dark:text-teal-400">
+                        <div className="mt-0.5 text-[10px] font-medium text-teal-600">
                           +12,5%
                         </div>
                       </div>
 
-                      <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/50">
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                      <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-2.5">
+                        <div className="text-[10px] text-slate-500">
                           Transaksi
                         </div>
-                        <div className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white sm:text-sm">
+                        <div className="mt-0.5 text-xs font-bold text-slate-900 sm:text-sm">
                           248
                         </div>
-                        <div className="mt-0.5 text-[10px] font-medium text-teal-600 dark:text-teal-400">
+                        <div className="mt-0.5 text-[10px] font-medium text-teal-600">
                           +8,2%
                         </div>
                       </div>
 
-                      <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-2.5 dark:border-slate-800 dark:bg-slate-950/50">
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400">
+                      <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-2.5">
+                        <div className="text-[10px] text-slate-500">
                           Produk
                         </div>
-                        <div className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white sm:text-sm">
+                        <div className="mt-0.5 text-xs font-bold text-slate-900 sm:text-sm">
                           126
                         </div>
-                        <div className="mt-0.5 text-[10px] font-medium text-teal-600 dark:text-teal-400">
+                        <div className="mt-0.5 text-[10px] font-medium text-teal-600">
                           Aktif
                         </div>
                       </div>
@@ -309,27 +300,27 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
 
                     {/* Bagian Bawah Mockup: Grafik Batang & Pesanan Terbaru */}
                     <div className="grid gap-3 sm:grid-cols-12">
-                      <div className="flex h-32 items-end justify-between gap-1.5 rounded-xl border border-slate-100 bg-slate-50/50 px-3 pb-2.5 pt-4 dark:border-slate-800 dark:bg-slate-950/40 sm:col-span-7">
+                      <div className="flex h-32 items-end justify-between gap-1.5 rounded-xl border border-slate-100 bg-slate-50/50 px-3 pb-2.5 pt-4 sm:col-span-7">
                         {CHART_BARS.map((height, idx) => (
                           <div
                             key={idx}
                             style={{ height: `${height}%` }}
-                            className="w-full rounded-t-md bg-teal-600/90 dark:bg-teal-500"
+                            className="w-full rounded-t-md bg-teal-600/90"
                           />
                         ))}
                       </div>
 
-                      <div className="space-y-2.5 rounded-xl border border-slate-100 bg-slate-50/50 p-3 dark:border-slate-800 dark:bg-slate-950/40 sm:col-span-5">
-                        <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                      <div className="space-y-2.5 rounded-xl border border-slate-100 bg-slate-50/50 p-3 sm:col-span-5">
+                        <div className="text-[11px] font-semibold text-slate-700">
                           Pesanan terbaru
                         </div>
                         {[0, 1, 2].map((row) => (
                           <div key={row} className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <span className="h-4 w-4 shrink-0 rounded bg-slate-200 dark:bg-slate-800" />
-                              <span className="h-2 w-12 rounded-full bg-slate-200 dark:bg-slate-800" />
+                              <span className="h-4 w-4 shrink-0 rounded bg-slate-200" />
+                              <span className="h-2 w-12 rounded-full bg-slate-200" />
                             </div>
-                            <span className="h-2 w-6 shrink-0 rounded-full bg-teal-200 dark:bg-teal-800" />
+                            <span className="h-2 w-6 shrink-0 rounded-full bg-teal-200" />
                           </div>
                         ))}
                       </div>
@@ -339,15 +330,15 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
               </div>
 
               {/* Floating Card Kanan Bawah */}
-              <div className="relative z-20 mt-3 inline-flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3 shadow-lg dark:border-slate-800 dark:bg-slate-900 sm:absolute sm:-bottom-4 sm:-right-3 sm:mt-0">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-sm font-bold text-teal-600 dark:bg-teal-950 dark:text-teal-400">
+              <div className="relative z-20 mt-3 inline-flex items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3 shadow-lg sm:absolute sm:-bottom-4 sm:-right-3 sm:mt-0">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-sm font-bold text-teal-600">
                   ✓
                 </div>
                 <div className="leading-tight">
-                  <div className="text-xs font-semibold text-slate-900 dark:text-white">
+                  <div className="text-xs font-semibold text-slate-900">
                     Transaksi berhasil
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-[11px] text-slate-500">
                     TRX-240315-084
                   </div>
                 </div>
@@ -357,12 +348,12 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
         </section>
 
         {/* 3. Jenis Usaha & Fitur Unggulan */}
-        <section id="solusi" className="border-t border-slate-100 py-14 dark:border-slate-800/80">
+        <section id="solusi" className="border-t border-slate-100 py-14">
           <div className="mx-auto max-w-6xl px-6 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
               DIPERCAYA OLEH BERBAGAI JENIS USAHA
             </p>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-slate-600">
               {BUSINESS_TYPES.map((business) => (
                 <span key={business}>{business}</span>
               ))}
@@ -372,13 +363,13 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
 
         <section id="fitur" className="mx-auto max-w-6xl px-6 pb-20 pt-6">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:bg-teal-950/70 dark:text-teal-300">
+            <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-700">
               FITUR UNGGULAN
             </span>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Semua yang dibutuhkan usaha Anda
             </h2>
-            <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+            <p className="mt-3 text-sm text-slate-600 sm:text-base">
               Dari transaksi harian hingga laporan bisnis, semuanya tersusun rapi dalam satu tempat.
             </p>
           </div>
@@ -387,23 +378,23 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
             {FEATURED_FEATURES.map((feature) => (
               <div
                 key={feature.title}
-                className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition hover:border-teal-200 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-800"
+                className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition hover:border-teal-200 hover:shadow-md"
               >
                 <div>
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600 dark:bg-teal-950/80 dark:text-teal-400">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
                     {feature.icon}
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-base font-bold text-slate-900">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {feature.desc}
                   </p>
                 </div>
 
                 <Link
                   to="/register"
-                  className="mt-6 inline-flex items-center gap-1 text-xs font-semibold text-teal-600 transition hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
+                  className="mt-6 inline-flex items-center gap-1 text-xs font-semibold text-teal-600 transition hover:text-teal-700"
                 >
                   <span>Pelajari lebih lanjut</span>
                   <span aria-hidden="true">→</span>
@@ -415,7 +406,7 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
 
         {/* 4. Banner CTA Gelap */}
         <section className="mx-auto max-w-6xl px-6 pb-20">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-slate-900 px-8 py-10 text-white shadow-lg dark:bg-slate-800/90 md:flex-row md:items-center md:px-12 md:py-12">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-slate-900 px-8 py-10 text-white shadow-lg md:flex-row md:items-center md:px-12 md:py-12">
             <div className="max-w-xl space-y-2.5">
               <span className="inline-block rounded-md bg-teal-500/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-300">
                 MULAI HARI INI
@@ -440,7 +431,7 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200/80 bg-white py-8 dark:border-slate-800 dark:bg-slate-950">
+      <footer className="border-t border-slate-200/80 bg-white py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm md:flex-row">
           <div className="flex shrink-0 items-center">
             <img
@@ -450,15 +441,15 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
             />
           </div>
 
-          <div className="text-center text-xs text-slate-500 dark:text-slate-400">
+          <div className="text-center text-xs text-slate-500">
             © 2026 Kasiraya. Dibuat untuk usaha Indonesia.
           </div>
 
-          <div className="flex items-center gap-6 text-xs font-medium text-slate-600 dark:text-slate-400">
-            <a href="#ketentuan" className="transition hover:text-teal-600 dark:hover:text-teal-400">
+          <div className="flex items-center gap-6 text-xs font-medium text-slate-600">
+            <a href="#ketentuan" className="transition hover:text-teal-600">
               Ketentuan
             </a>
-            <a href="#privasi" className="transition hover:text-teal-600 dark:hover:text-teal-400">
+            <a href="#privasi" className="transition hover:text-teal-600">
               Privasi
             </a>
           </div>
