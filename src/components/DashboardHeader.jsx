@@ -215,10 +215,11 @@ export default function DashboardHeader({
         <button
           type="button"
           onClick={toggleDark}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+          aria-label={darkMode ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+          title={darkMode ? 'Mode terang' : 'Mode gelap'}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-sm text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer shrink-0"
         >
-          <span>{darkMode ? '☀' : '☾'}</span>
-          <span>{darkMode ? 'Mode terang' : 'Mode gelap'}</span>
+          <span aria-hidden="true">{darkMode ? '☀' : '☾'}</span>
         </button>
 
         <div className="relative" ref={menuRef}>

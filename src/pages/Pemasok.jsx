@@ -546,7 +546,7 @@ export default function Pemasok({ darkMode = false, toggleDark = () => { } }) {
                     toggleDark={toggleDark}
                 />
 
-                <main className="flex-1 p-5 sm:p-6 space-y-5">
+                <main className="flex-1 px-4 pt-5 pb-36 sm:p-6 sm:pb-10 space-y-5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -733,7 +733,7 @@ export default function Pemasok({ darkMode = false, toggleDark = () => { } }) {
                             )}
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start pb-6">
                             <section className="lg:col-span-8 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900 space-y-4">
                                 <div>
                                     <h2 className="text-sm font-bold text-slate-900 dark:text-white">

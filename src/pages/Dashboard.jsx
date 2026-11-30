@@ -375,7 +375,7 @@ export default function Dashboard({ darkMode = false, toggleDark = () => { } }) 
           toggleDark={toggleDark}
         />
 
-        <main className="flex-1 p-5 sm:p-6 space-y-5">
+        <main className="flex-1 px-4 pt-5 pb-28 sm:p-6 sm:pb-8 space-y-5">
           {/* Header Sapaan */}
           <div className="rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-2xs dark:border-slate-800 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2">
             <div>

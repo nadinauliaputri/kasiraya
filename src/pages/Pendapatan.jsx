@@ -511,7 +511,7 @@ export default function Pendapatan({ darkMode = false, toggleDark = () => { } })
                     toggleDark={toggleDark}
                 />
 
-                <main className="flex-1 p-5 sm:p-6 space-y-5">
+                <main className="flex-1 px-4 pt-5 pb-28 sm:p-6 sm:pb-8 space-y-5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <p className="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
