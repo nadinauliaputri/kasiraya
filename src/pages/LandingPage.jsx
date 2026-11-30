@@ -209,15 +209,15 @@ export default function LandingPage({ darkMode = false, toggleDark = () => { } }
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-slate-600 dark:text-slate-400 sm:text-sm">
                 <div className="flex items-center gap-1.5">
                   <span className="text-teal-600 dark:text-teal-400">✓</span>
-                  <span>Gratis 14 hari</span>
+                  <span>Siap pakai kapan saja</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-teal-600 dark:text-teal-400">✓</span>
-                  <span>Tanpa kartu kredit</span>
+                  <span>Setup hitungan menit</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-teal-600 dark:text-teal-400">✓</span>
-                  <span>Setup 5 menit</span>
+                  <span>Data aman per akun</span>
                 </div>
               </div>
             </div>
